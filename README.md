@@ -17,7 +17,7 @@ La clave del panel vive en las Propiedades del script. **No subir claves a este 
 
 ## Contacto
 
-- Instagram: [@incendio.raw](https://instagram.com/incendio.raw)
+- Instagram: [@incendio.audiovisual](https://instagram.com/incendio.audiovisual)
 - Email: Incendioaudiovisual@gmail.com
 
 Diseño y desarrollo: [@nuv.ear](https://instagram.com/nuv.ear)
