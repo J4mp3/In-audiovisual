@@ -73,6 +73,8 @@ input,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;b
 textarea{min-height:130px;resize:vertical}
 input[type=file]{padding:9px}
 input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;color:#0a0a0a;background:var(--cyan);border:0;border-radius:999px;padding:6px 14px;margin-right:10px}
+.tilde{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.tilde input{width:20px;min-height:20px;accent-color:var(--pink)}
 .previa{max-width:100%;max-height:220px;border-radius:10px;margin-top:4px}
 .pie{display:flex;gap:10px;flex-wrap:wrap}
 .pie .btn-p{flex:1}
@@ -100,7 +102,7 @@ input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.8
     <div class="wrap">
       <div class="barra">
         <img src="assets/logo_incendio.png" alt="" /><h1>Panel</h1>
-        <a href="index.html" target="_blank" rel="noopener">Ver la web</a>
+        <a href="index.html" id="verWeb" target="_blank" rel="noopener">Ver la web</a>
         <button type="button" id="salir">Salir</button>
       </div>
       <div class="tabs" role="tablist" id="tabs"></div>
@@ -147,10 +149,43 @@ const TIPOS = {
   resenas: { nombre: "Reseñas", uno: "reseña", ayuda: "Lo que les dijeron. La sección aparece en la web cuando hay al menos una.",
     campos: [{ c: "texto", t: "Qué dijo", pide: true, max: 1200, largo: true }, { c: "nombre", t: "Quién", pide: true, max: 80 }, { c: "rol", t: "Proyecto o rol", nota: "Opcional.", ej: "Cantante, videoclip…", max: 120 }],
     fila: r => [r.nombre, r.texto] },
-  links: { nombre: "Links", uno: "link", ayuda: "Notas, playlists, reels o cualquier página. La sección aparece cuando hay al menos uno.",
+  links: { nombre: "Links en la web", uno: "link", ayuda: "Notas, playlists, reels o cualquier página. La sección aparece en la web cuando hay al menos uno.",
     campos: [{ c: "url", t: "Link", pide: true, ej: "https://…", modo: "url", max: 500 }, { c: "titulo", t: "Título", pide: true, max: 120 }, { c: "detalle", t: "Detalle", nota: "Opcional.", max: 200 }],
     fila: l => [l.titulo, l.detalle || l.url] },
+  redes: { nombre: "Página de links", uno: "link", ayuda: "Lo que se ve en la página para compartir. El primero sale con foto grande y los nuevos van al final.",
+    campos: [{ c: "url", t: "Link", pide: true, ej: "https://…", modo: "url", max: 500 }, { c: "titulo", t: "Título", pide: true, max: 120 }, { c: "detalle", t: "Detalle", nota: "Opcional.", max: 200 }, { c: "imagen", t: "Imagen", nota: "Opcional. Si no elegís una, se usa el ícono de la red.", foto: true }],
+    fila: l => [l.titulo, l.detalle || l.url] },
+  pagina: { nombre: "Datos de la página", ayuda: "Textos, imágenes y contacto. Si dejás un texto vacío, vuelve el original." },
 };
+
+const titulos = (k, t) => [{ c: k + "titulo", t: "Título, primera línea", max: 40 }, { c: k + "color", t: "Título, línea de color", max: 40 }, ...(t ? [{ c: k + "texto", t: "Texto", max: 300, largo: true }] : [])];
+const GRUPOS = [
+  { t: "Contacto", d: "WhatsApp, Instagram y email", nota: "Se cambia en toda la web y en la página de links.", campos: [
+    { c: "whatsapp", t: "WhatsApp", nota: "Con código de país.", ej: "+54 9 11 1234-5678", max: 30, modo: "tel" }, { c: "instagram", t: "Instagram", ej: "@usuario", max: 80 }, { c: "email", t: "Email", max: 120, modo: "email" }] },
+  { t: "Imágenes", d: "Logo, fondo, Nosotros y perfil", campos: [
+    { c: "logo", t: "Logo", nota: "PNG con fondo transparente, en blanco o claro.", foto: true, png: true }, { c: "fondo", t: "Fondo de la portada", nota: "Si subís una foto, reemplaza al video.", foto: true }, { c: "nosotros", t: "Foto de Nosotros", nota: "Queda mejor cuadrada.", foto: true }, { c: "perfil", t: "Foto de la página de links", nota: "Queda mejor cuadrada.", foto: true }] },
+  { t: "Portada", d: "Lo primero que se ve", campos: [{ c: "portadaarriba", t: "Línea de arriba", max: 60 }, { c: "portadafrase", t: "Frase", max: 60 }, { c: "portadatexto", t: "Texto", max: 300, largo: true }] },
+  { t: "Cintas", d: "Las palabras que se mueven", campos: [{ c: "cinta1", t: "Cinta celeste", nota: "Una por línea.", max: 300, largo: true }, { c: "cinta2", t: "Cinta rosa", nota: "Una por línea.", max: 300, largo: true }] },
+  { t: "Trabajos y artistas", d: "Títulos de esas secciones", campos: [...titulos("trabajos", true), { c: "artistastitulo", t: "Título de la cinta de artistas", max: 80 }] },
+  { t: "Servicios", d: "Título de la sección", campos: titulos("servicios", true) },
+  ...[1, 2, 3].map(n => ({ t: "Servicio " + n, de: `servicio${n}titulo`, campos: [{ c: `servicio${n}titulo`, t: "Nombre", max: 40 }, { c: `servicio${n}texto`, t: "Texto", max: 300, largo: true }, { c: `servicio${n}lista`, t: "Qué incluye", nota: "Uno por línea.", max: 400, largo: true }] })),
+  { t: "Proceso", d: "Título y los 4 pasos", campos: [...titulos("proceso", true), ...[1, 2, 3, 4].flatMap(n => [{ c: `paso${n}titulo`, t: `Paso ${n}`, max: 40 }, { c: `paso${n}texto`, t: `Texto del paso ${n}`, max: 300, largo: true }])] },
+  { t: "Nosotros", d: "Quiénes son", campos: [{ c: "nosotrostitulo", t: "Frase", max: 120 }, { c: "nosotroscolor", t: "Final de la frase, en color", max: 60 }, { c: "nosotrostexto1", t: "Primer párrafo", max: 600, largo: true }, { c: "nosotrostexto2", t: "Segundo párrafo", max: 600, largo: true }] },
+  ...[["Fotos", "fotos"], ["Reseñas", "resenas"], ["Links en la web", "links"]].map(([t, k]) => ({ t: "Título de " + t, d: "Se ve cuando la sección tiene contenido", campos: titulos(k, true) })),
+  { t: "Cierre", d: "La invitación antes del contacto", campos: titulos("final", true) },
+  { t: "Página de links", d: "Texto debajo del nombre", campos: [{ c: "linksbio", t: "Descripción", max: 160 }] },
+];
+const originales = {};
+async function leerOriginales(){
+  await Promise.all(["index.html", "links/index.html"].map(async pag => {
+    try {
+      const d = new DOMParser().parseFromString(await (await fetch(pag)).text(), "text/html");
+      d.querySelectorAll("[data-t]").forEach(e => originales[e.dataset.t] ??= e.textContent.trim());
+      d.querySelectorAll("[data-l]").forEach(e => originales[e.dataset.l] ??= [...e.children].map(x => x.textContent.trim()).join("\n"));
+      d.querySelectorAll("[data-img]").forEach(e => originales[e.dataset.img] ??= (e.getAttribute("src") || "").replace("../", ""));
+    } catch {}
+  }));
+}
 
 let token = null, datos = null, tipo = "videos", ocupado = false;
 try { token = localStorage.getItem(LLAVE); } catch {}
@@ -195,11 +230,15 @@ function flecha(d){ const t = document.createElement("template"); t.innerHTML = 
 function pintar(){
   const T = TIPOS[tipo], lista = datos[tipo] || [];
   $("#tabs").replaceChildren(...Object.entries(TIPOS).map(([k, v]) => {
-    const b = nodo("button", { type: "button", onclick: () => { tipo = k; pintar(); scrollTo(0, 0); } }, v.nombre, nodo("small", { textContent: (datos[k] || []).length }));
+    const b = nodo("button", { type: "button", onclick: () => { tipo = k; pintar(); scrollTo(0, 0); } }, v.nombre, ...(k === "pagina" ? [] : [nodo("small", { textContent: (datos[k] || []).length })]));
     b.setAttribute("role", "tab"); b.setAttribute("aria-selected", k === tipo);
     return b;
   }));
   $("#ayuda").textContent = T.ayuda;
+  $("#verWeb").href = tipo === "redes" ? "links/index.html" : "index.html";
+  $("#verWeb").textContent = tipo === "redes" ? "Ver los links" : "Ver la web";
+  $("#agregar").hidden = tipo === "pagina";
+  if (tipo === "pagina") return pintarGrupos();
   $("#agregar").textContent = "+ Agregar " + T.uno;
   $("#vacio").hidden = lista.length > 0; $("#vacio").textContent = `Todavía no hay nada en ${T.nombre.toLowerCase()}.`;
   $("#lista").replaceChildren(...lista.map((x, i) => {
@@ -211,6 +250,59 @@ function pintar(){
     li.append(abrir, nodo("div", { className: "orden" }, mover(-1, "M12 19V5M5 12l7-7 7 7", "Subir", !i), mover(1, "M12 5v14M5 12l7 7 7-7", "Bajar", i === lista.length - 1)));
     return li;
   }));
+}
+
+const valor = c => { const v = ((datos.pagina || {}).textos || {})[c]; return v ? (c === "whatsapp" ? "+" + v : v) : originales[c] || ""; };
+function pintarGrupos(){
+  $("#vacio").hidden = true;
+  $("#lista").replaceChildren(...GRUPOS.map(g => {
+    const b = nodo("button", { type: "button", className: "abrir", onclick: () => formularioPagina(g) }, nodo("strong", { textContent: g.t }), nodo("span", { textContent: g.de ? valor(g.de) : g.d }));
+    return nodo("li", { className: "fila" }, b);
+  }));
+}
+async function formularioPagina(g){
+  if (ocupado) return;
+  await leerListo;
+  const d = $("#dForm"), f = d.querySelector("form"), entradas = {}, quitar = {}, fotos = (datos.pagina || {}).imagenes || {};
+  d.querySelector("h2").textContent = g.t;
+  f.replaceChildren(...(g.nota ? [nodo("p", { className: "ayuda", textContent: g.nota, style: "margin:0" })] : []), ...g.campos.map(k => {
+    const en = entradas[k.c] = nodo(k.largo ? "textarea" : "input", k.largo ? {} : { type: k.foto ? "file" : "text" });
+    const l = nodo("label", {}, k.t);
+    if (k.nota) l.append(nodo("small", { textContent: k.nota }));
+    if (k.foto) {
+      en.accept = "image/*";
+      const src = fotos[k.c] ? deDrive(fotos[k.c], 600) : originales[k.c];
+      if (src) l.append(nodo("img", { className: "previa", alt: "Imagen actual", referrerPolicy: "no-referrer", src }));
+    } else {
+      en.maxLength = k.max; en.value = valor(k.c);
+      if (k.ej) en.placeholder = k.ej;
+      if (k.modo) { en.inputMode = k.modo; en.autocapitalize = "off"; }
+    }
+    l.append(en);
+    if (!k.foto || !fotos[k.c]) return l;
+    const caja = quitar[k.c] = nodo("input", { type: "checkbox" });
+    return nodo("div", {}, l, nodo("label", { className: "tilde" }, caja, "Volver a la original"));
+  }));
+  const err = nodo("p", { className: "error", hidden: true }); err.setAttribute("role", "alert");
+  const ok = nodo("button", { className: "btn btn-p", textContent: "Guardar" }), no = nodo("button", { type: "button", className: "btn btn-g", textContent: "Cancelar", onclick: () => d.close() });
+  f.append(err, nodo("div", { className: "pie" }, no, ok));
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (ocupado) return;
+    fallo(f);
+    const textos = {}, archivos = {};
+    g.campos.filter(k => !k.foto).forEach(k => { const v = entradas[k.c].value.trim(); if (v !== valor(k.c)) textos[k.c] = v === originales[k.c] ? "" : v; });
+    ocupado = true; ok.disabled = no.disabled = true; ok.textContent = "Guardando…";
+    try {
+      for (const k of g.campos) if (k.foto && entradas[k.c].files[0]) archivos[k.c] = await prepararFoto(entradas[k.c].files[0], k.png);
+      const fuera = Object.keys(quitar).filter(c => quitar[c].checked && !archivos[c]);
+      if (Object.keys(textos).length || Object.keys(archivos).length || fuera.length) datos = (await pedir({ accion: "pagina", textos, archivos, quitar: fuera })).datos;
+      d.close(); avisar("Guardado. Ya está en la web.");
+    } catch (e2) { fallo(f, e2.message); if (!token) avisar(e2.message); }
+    ocupado = false; ok.disabled = no.disabled = false; ok.textContent = "Guardar";
+    if (token) pintar();
+  };
+  d.showModal(); d.scrollTop = 0;
 }
 
 async function ordenar(id, paso){
@@ -225,16 +317,16 @@ async function ordenar(id, paso){
 }
 
 const aBase64 = blob => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => mal(new Error("No se pudo leer el archivo.")); r.readAsDataURL(blob); });
-const aJpg = (origen, w, h, max) => new Promise((ok, mal) => {
+const aJpg = (origen, w, h, max, png) => new Promise((ok, mal) => {
   const k = Math.min(1, max / Math.max(w, h)), c = nodo("canvas", { width: Math.round(w * k), height: Math.round(h * k) }), x = c.getContext("2d");
-  x.fillStyle = "#0b0d12"; x.fillRect(0, 0, c.width, c.height); x.drawImage(origen, 0, 0, c.width, c.height);
-  c.toBlob(b => b ? ok(b) : mal(new Error("No se pudo preparar la imagen.")), "image/jpeg", .86);
+  if (!png) { x.fillStyle = "#0b0d12"; x.fillRect(0, 0, c.width, c.height); } x.drawImage(origen, 0, 0, c.width, c.height);
+  c.toBlob(b => b ? ok(b) : mal(new Error("No se pudo preparar la imagen.")), png ? "image/png" : "image/jpeg", .86);
 });
-async function prepararFoto(f){
+async function prepararFoto(f, png){
   const url = URL.createObjectURL(f), img = new Image();
   try {
     await new Promise((ok, mal) => { img.onload = ok; img.onerror = () => mal(new Error(`No se pudo abrir «${f.name}». Usá JPG, PNG o WebP.`)); img.src = url; });
-    return { mime: "image/jpeg", base64: await aBase64(await aJpg(img, img.naturalWidth, img.naturalHeight, 2000)) };
+    return { mime: png ? "image/png" : "image/jpeg", base64: await aBase64(await aJpg(img, img.naturalWidth, img.naturalHeight, png ? 600 : 2000, png)) };
   } finally { URL.revokeObjectURL(url); }
 }
 async function prepararVideo(f){
@@ -307,6 +399,7 @@ function formulario(x){
         }
       } else {
         const archivos = {};
+        if (sueltos.imagen) archivos.imagen = await prepararFoto(sueltos.imagen);
         if (varias[0]) archivos.imagen = await prepararFoto(varias[0]);
         if (sueltos.archivo) { archivos.archivo = await prepararVideo(sueltos.archivo); if (!sueltos.portada) { const c = await cuadro(sueltos.archivo); if (c) archivos.portada = c; } }
         if (sueltos.portada) archivos.portada = await prepararFoto(sueltos.portada);
@@ -342,6 +435,7 @@ function borrar(x, t){
 }
 $("#noBorrar").onclick = () => $("#dBorrar").close();
 
+const leerListo = leerOriginales().then(() => { if (token && datos && tipo === "pagina") pintar(); });
 (async () => {
   if (!API) { $("#sinApi").hidden = false; $("#fEntrar").hidden = true; return ver(false); }
   if (!token) return ver(false);

@@ -369,7 +369,7 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="brand">
-      <img src="assets/logo_incendio.png" alt="" />
+      <img src="assets/logo_incendio.png" data-img="logo" alt="" />
       INCENDIO
     </a>
     <nav class="nav-links">
@@ -399,14 +399,15 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
   <video class="hero-video" id="heroVideo" autoplay loop muted playsinline preload="metadata" poster="assets/hero-poster.jpg" disablepictureinpicture>
     <source src="videos/hero-bg.mp4" type="video/mp4" />
   </video>
+  <img class="hero-video" id="heroFoto" data-img="fondo" alt="" hidden />
   <div class="hero-shade"></div>
   <div class="scanlines"></div>
 
   <div class="wrap hero-content" id="heroContent">
-    <span class="eyebrow fade d1"><span class="rec"></span>Productora audiovisual · Buenos Aires</span>
+    <span class="eyebrow fade d1"><span class="rec"></span><span data-t="portadaarriba">Productora audiovisual · Buenos Aires</span></span>
     <h1 aria-label="Incendio"><span class="glitch" id="heroTitle">INCENDIO</span></h1>
-    <div class="tagline fade d2">Videoclips de calidad</div>
-    <p class="lead fade d3">Video, foto y contenido creativo para artistas que no se conforman con lo convencional. Tu tema merece verse tan fuerte como suena.</p>
+    <div class="tagline fade d2" data-t="portadafrase">Videoclips de calidad</div>
+    <p class="lead fade d3" data-t="portadatexto">Video, foto y contenido creativo para artistas que no se conforman con lo convencional. Tu tema merece verse tan fuerte como suena.</p>
     <div class="hero-ctas fade d4">
       <a class="btn btn-primary pulse magnetic wa-link" data-msg="Hola Incendio! Quiero hacer un videoclip. Les cuento mi idea:" href="#">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
@@ -421,14 +422,8 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
 </section>
 
 <div class="bands" aria-hidden="true">
-  <div class="band band-b"><div class="track">
-    <span>Rodaje</span><span>Dirección</span><span>Edición</span><span>Color</span><span>Estética</span><span>Rodaje</span><span>Dirección</span><span>Edición</span><span>Color</span><span>Estética</span>
-    <span>Rodaje</span><span>Dirección</span><span>Edición</span><span>Color</span><span>Estética</span><span>Rodaje</span><span>Dirección</span><span>Edición</span><span>Color</span><span>Estética</span>
-  </div></div>
-  <div class="band band-a"><div class="track">
-    <span>Videoclips</span><span>Fotografía</span><span>Contenido para redes</span><span>Videolyrics</span><span>Videoclips</span><span>Fotografía</span><span>Contenido para redes</span><span>Videolyrics</span>
-    <span>Videoclips</span><span>Fotografía</span><span>Contenido para redes</span><span>Videolyrics</span><span>Videoclips</span><span>Fotografía</span><span>Contenido para redes</span><span>Videolyrics</span>
-  </div></div>
+  <div class="band band-b"><div class="track" data-l="cinta1"><span>Rodaje</span><span>Dirección</span><span>Edición</span><span>Color</span><span>Estética</span></div></div>
+  <div class="band band-a"><div class="track" data-l="cinta2"><span>Videoclips</span><span>Fotografía</span><span>Contenido para redes</span><span>Videolyrics</span></div></div>
 </div>
 
 <section class="sec" id="trabajos" data-si="videos">
@@ -436,16 +431,16 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Portfolio</div>
-        <h2 class="sec-title"><span class="mask"><span>Trabajos que</span></span><span class="mask"><span class="grad">hablan solos</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="trabajostitulo">Trabajos que</span></span><span class="mask"><span class="grad" data-t="trabajoscolor">hablan solos</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Videoclips reales para artistas reales. Tocá cualquiera para verlo acá mismo.</p>
+      <p class="sec-sub reveal" data-t="trabajostexto">Videoclips reales para artistas reales. Tocá cualquiera para verlo acá mismo.</p>
     </div>
     <div class="works" id="works"></div>
   </div>
 </section>
 
 <div class="artists" data-si="artistas">
-  <div class="artists-label">Artistas que confiaron en nosotros</div>
+  <div class="artists-label" data-t="artistastitulo">Artistas que confiaron en nosotros</div>
   <div class="track" id="artistsTrack"></div>
 </div>
 
@@ -454,9 +449,9 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Fotografía</div>
-        <h2 class="sec-title"><span class="mask"><span>Imágenes</span></span><span class="mask"><span class="grad">con identidad</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="fotostitulo">Imágenes</span></span><span class="mask"><span class="grad" data-t="fotoscolor">con identidad</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Sesiones, portadas y detrás de escena.</p>
+      <p class="sec-sub reveal" data-t="fotostexto">Sesiones, portadas y detrás de escena.</p>
     </div>
     <div class="photos" id="photosGrid"></div>
   </div>
@@ -467,34 +462,34 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Servicios</div>
-        <h2 class="sec-title"><span class="mask"><span>Qué hacemos</span></span><span class="mask"><span class="grad">por tu proyecto</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="serviciostitulo">Qué hacemos</span></span><span class="mask"><span class="grad" data-t="servicioscolor">por tu proyecto</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Desde la idea hasta el archivo final listo para publicar. Contanos qué necesitás y lo armamos a tu medida.</p>
+      <p class="sec-sub reveal" data-t="serviciostexto">Desde la idea hasta el archivo final listo para publicar. Contanos qué necesitás y lo armamos a tu medida.</p>
     </div>
 
     <div class="services">
       <article class="svc pink reveal">
         <span class="svc-num">01</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 11"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></div>
-        <h3>Videoclips</h3>
-        <p>Llevamos tu canción a la pantalla con una estética propia, pensada para que tu tema se recuerde.</p>
-        <ul><li>Idea y concepto visual</li><li>Dirección y rodaje</li><li>Edición y color</li><li>Videolyrics</li></ul>
+        <h3 data-t="servicio1titulo">Videoclips</h3>
+        <p data-t="servicio1texto">Llevamos tu canción a la pantalla con una estética propia, pensada para que tu tema se recuerde.</p>
+        <ul data-l="servicio1lista"><li>Idea y concepto visual</li><li>Dirección y rodaje</li><li>Edición y color</li><li>Videolyrics</li></ul>
         <a class="svc-link wa-link" data-msg="Hola Incendio! Quiero cotizar un videoclip." href="#">Cotizar videoclip <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
       <article class="svc cyan reveal">
         <span class="svc-num">02</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></div>
-        <h3>Fotografía</h3>
-        <p>Imágenes con identidad para tu lanzamiento, tu prensa y tus redes.</p>
-        <ul><li>Sesiones de artista</li><li>Portadas y arte de lanzamiento</li><li>Fotos de rodaje y detrás de escena</li></ul>
+        <h3 data-t="servicio2titulo">Fotografía</h3>
+        <p data-t="servicio2texto">Imágenes con identidad para tu lanzamiento, tu prensa y tus redes.</p>
+        <ul data-l="servicio2lista"><li>Sesiones de artista</li><li>Portadas y arte de lanzamiento</li><li>Fotos de rodaje y detrás de escena</li></ul>
         <a class="svc-link wa-link" data-msg="Hola Incendio! Quiero cotizar una sesión de fotos." href="#">Cotizar sesión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
       <article class="svc white reveal">
         <span class="svc-num">03</span>
         <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/></svg></div>
-        <h3>Contenido para redes</h3>
-        <p>Piezas cortas y verticales para mover tu lanzamiento en Instagram, TikTok y YouTube.</p>
-        <ul><li>Reels y shorts</li><li>Teasers de lanzamiento</li><li>Recortes del videoclip</li></ul>
+        <h3 data-t="servicio3titulo">Contenido para redes</h3>
+        <p data-t="servicio3texto">Piezas cortas y verticales para mover tu lanzamiento en Instagram, TikTok y YouTube.</p>
+        <ul data-l="servicio3lista"><li>Reels y shorts</li><li>Teasers de lanzamiento</li><li>Recortes del videoclip</li></ul>
         <a class="svc-link wa-link" data-msg="Hola Incendio! Quiero cotizar contenido para redes." href="#">Cotizar contenido <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
       </article>
     </div>
@@ -506,16 +501,16 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Cómo trabajamos</div>
-        <h2 class="sec-title"><span class="mask"><span>Proceso</span></span><span class="mask"><span class="grad">artesanal</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="procesotitulo">Proceso</span></span><span class="mask"><span class="grad" data-t="procesocolor">artesanal</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Nos obsesionamos con los detalles para que el impacto visual sea exactamente el que imaginaste, o incluso mejor.</p>
+      <p class="sec-sub reveal" data-t="procesotexto">Nos obsesionamos con los detalles para que el impacto visual sea exactamente el que imaginaste, o incluso mejor.</p>
     </div>
     <div class="steps" id="steps">
       <div class="steps-line"><i></i></div>
-      <div class="step reveal"><div class="step-dot">01</div><h3>Idea</h3><p>Escuchamos tu tema y entendemos qué querés transmitir. De ahí sale el concepto.</p></div>
-      <div class="step reveal"><div class="step-dot">02</div><h3>Preproducción</h3><p>Guion, estética, locaciones y todo lo necesario para llegar al rodaje con el plan claro.</p></div>
-      <div class="step reveal"><div class="step-dot">03</div><h3>Rodaje</h3><p>Filmamos cuidando cada plano, cada luz y cada detalle.</p></div>
-      <div class="step reveal"><div class="step-dot">04</div><h3>Post y entrega</h3><p>Edición y color hasta que quede como lo soñaste, listo para publicar.</p></div>
+      <div class="step reveal"><div class="step-dot">01</div><h3 data-t="paso1titulo">Idea</h3><p data-t="paso1texto">Escuchamos tu tema y entendemos qué querés transmitir. De ahí sale el concepto.</p></div>
+      <div class="step reveal"><div class="step-dot">02</div><h3 data-t="paso2titulo">Preproducción</h3><p data-t="paso2texto">Guion, estética, locaciones y todo lo necesario para llegar al rodaje con el plan claro.</p></div>
+      <div class="step reveal"><div class="step-dot">03</div><h3 data-t="paso3titulo">Rodaje</h3><p data-t="paso3texto">Filmamos cuidando cada plano, cada luz y cada detalle.</p></div>
+      <div class="step reveal"><div class="step-dot">04</div><h3 data-t="paso4titulo">Post y entrega</h3><p data-t="paso4texto">Edición y color hasta que quede como lo soñaste, listo para publicar.</p></div>
     </div>
   </div>
 </section>
@@ -525,7 +520,7 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="about-media reveal">
       <div class="blob b1"></div><div class="blob b2"></div>
       <div class="frame">
-        <img id="aboutImg" src="assets/perfil-incendio.jpg" alt="Equipo de Incendio Audiovisual" />
+        <img id="aboutImg" data-img="nosotros" src="assets/perfil-incendio.jpg" alt="Equipo de Incendio Audiovisual" />
       </div>
       <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
@@ -536,12 +531,12 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     </div>
     <div class="about-text reveal">
       <div class="kicker">Sobre nosotros</div>
-      <div class="big">Transformamos conceptos en piezas visuales <span class="grad">que conectan.</span></div>
-      <p>Nos especializamos en video, foto y contenido creativo para quienes no se conforman con lo convencional.</p>
-      <p>Entendemos tu proyecto, por eso nuestro proceso es artesanal: nos obsesionamos con los detalles para que el impacto visual sea exactamente el que imaginaste, o incluso mejor.</p>
+      <div class="big"><span data-t="nosotrostitulo">Transformamos conceptos en piezas visuales</span> <span class="grad" data-t="nosotroscolor">que conectan.</span></div>
+      <p data-t="nosotrostexto1">Nos especializamos en video, foto y contenido creativo para quienes no se conforman con lo convencional.</p>
+      <p data-t="nosotrostexto2">Entendemos tu proyecto, por eso nuestro proceso es artesanal: nos obsesionamos con los detalles para que el impacto visual sea exactamente el que imaginaste, o incluso mejor.</p>
       <div class="sign">
-        <img src="assets/logo_incendio.png" alt="" />
-        <span>Incendio Audiovisual · @incendio.raw</span>
+        <img src="assets/logo_incendio.png" data-img="logo" alt="" />
+        <span>Incendio Audiovisual · <span data-t="instagram">@incendio.raw</span></span>
       </div>
     </div>
   </div>
@@ -552,9 +547,9 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Reseñas</div>
-        <h2 class="sec-title"><span class="mask"><span>Lo que dicen</span></span><span class="mask"><span class="grad">de nosotros</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="resenastitulo">Lo que dicen</span></span><span class="mask"><span class="grad" data-t="resenascolor">de nosotros</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Palabras de quienes ya trabajaron con Incendio.</p>
+      <p class="sec-sub reveal" data-t="resenastexto">Palabras de quienes ya trabajaron con Incendio.</p>
     </div>
     <div class="reviews" id="reviewsGrid"></div>
   </div>
@@ -565,9 +560,9 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="sec-head">
       <div class="reveal">
         <div class="kicker">Links</div>
-        <h2 class="sec-title"><span class="mask"><span>Más de</span></span><span class="mask"><span class="grad">Incendio</span></span></h2>
+        <h2 class="sec-title"><span class="mask"><span data-t="linkstitulo">Más de</span></span><span class="mask"><span class="grad" data-t="linkscolor">Incendio</span></span></h2>
       </div>
-      <p class="sec-sub reveal">Otros lugares para ver lo que hacemos.</p>
+      <p class="sec-sub reveal" data-t="linkstexto">Otros lugares para ver lo que hacemos.</p>
     </div>
     <div class="contact-grid" id="linksGrid"></div>
   </div>
@@ -577,14 +572,14 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
   <div class="orb o1"></div><div class="orb o2"></div>
   <div class="wrap reveal">
     <div class="kicker" style="justify-content:center">Hablemos</div>
-    <h2><span class="mask"><span>¿Tu próximo tema</span></span><span class="mask"><span class="grad">merece un video?</span></span></h2>
-    <p>Contanos tu idea por WhatsApp y armamos juntos la propuesta para tu proyecto.</p>
+    <h2><span class="mask"><span data-t="finaltitulo">¿Tu próximo tema</span></span><span class="mask"><span class="grad" data-t="finalcolor">merece un video?</span></span></h2>
+    <p data-t="finaltexto">Contanos tu idea por WhatsApp y armamos juntos la propuesta para tu proyecto.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary pulse magnetic wa-link" data-msg="Hola Incendio! Tengo un tema y quiero hacerle un video." href="#">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
         Escribinos por WhatsApp
       </a>
-      <a class="btn btn-ghost magnetic" href="https://instagram.com/incendio.raw" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-ghost magnetic" href="https://instagram.com/incendio.raw" data-h="instagram" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg>
         Seguinos en Instagram
       </a>
@@ -597,15 +592,15 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
     <div class="contact-grid">
       <a class="c-card white reveal wa-link" data-msg="Hola Incendio!" href="#">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></div>
-        <div><small>WhatsApp</small><strong>+54 9 11 2494-7612</strong></div>
+        <div><small>WhatsApp</small><strong data-t="whatsapp">+54 9 11 3028-0526</strong></div>
       </a>
-      <a class="c-card pink reveal" href="https://instagram.com/incendio.raw" target="_blank" rel="noopener noreferrer">
+      <a class="c-card pink reveal" href="https://instagram.com/incendio.raw" data-h="instagram" target="_blank" rel="noopener noreferrer">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></div>
-        <div><small>Instagram</small><strong>@incendio.raw</strong></div>
+        <div><small>Instagram</small><strong data-t="instagram">@incendio.raw</strong></div>
       </a>
-      <a class="c-card cyan reveal" href="mailto:Incendioaudiovisual@gmail.com">
+      <a class="c-card cyan reveal" href="mailto:Incendioaudiovisual@gmail.com" data-h="email">
         <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
-        <div><small>Email</small><strong>Incendioaudiovisual@gmail.com</strong></div>
+        <div><small>Email</small><strong data-t="email">Incendioaudiovisual@gmail.com</strong></div>
       </a>
     </div>
   </div>
@@ -634,10 +629,10 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
       <p class="upd">Última actualización: diciembre de 2026</p>
 
       <h3>1. Titularidad</h3>
-      <p>Este sitio pertenece a Incendio Audiovisual (@incendio.raw), productora audiovisual con base en Buenos Aires, República Argentina. Diseño y desarrollo: @nuv.ear. Contacto: <a href="mailto:Incendioaudiovisual@gmail.com">Incendioaudiovisual@gmail.com</a>.</p>
+      <p>Este sitio pertenece a Incendio Audiovisual (<span data-t="instagram">@incendio.raw</span>), productora audiovisual con base en Buenos Aires, República Argentina. Diseño y desarrollo: @nuv.ear. Contacto: <a href="mailto:Incendioaudiovisual@gmail.com" data-h="email" data-t="email">Incendioaudiovisual@gmail.com</a>.</p>
 
       <h3>2. Propiedad intelectual</h3>
-      <p>Los videos, fotografías, textos, logotipos, marcas, diseño y código de este sitio están protegidos por la Ley 11.723 de Propiedad Intelectual y demás normas aplicables. © 2026 Incendio Audiovisual · @incendio.raw · @nuv.ear. Todos los derechos reservados.</p>
+      <p>Los videos, fotografías, textos, logotipos, marcas, diseño y código de este sitio están protegidos por la Ley 11.723 de Propiedad Intelectual y demás normas aplicables. © 2026 Incendio Audiovisual · <span data-t="instagram">@incendio.raw</span> · @nuv.ear. Todos los derechos reservados.</p>
       <p>Queda prohibida su reproducción, copia, modificación, distribución o uso comercial, total o parcial, sin autorización previa y por escrito de sus titulares.</p>
       <p>Las canciones y obras musicales de los videoclips pertenecen a sus respectivos artistas y titulares, y se muestran únicamente como portfolio de trabajos realizados.</p>
 
@@ -675,7 +670,7 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
       </ul>
 
       <h3>4. Tus derechos</h3>
-      <p>Podés solicitar el acceso, la rectificación, la actualización o la supresión de tus datos escribiendo a <a href="mailto:Incendioaudiovisual@gmail.com">Incendioaudiovisual@gmail.com</a>.</p>
+      <p>Podés solicitar el acceso, la rectificación, la actualización o la supresión de tus datos escribiendo a <a href="mailto:Incendioaudiovisual@gmail.com" data-h="email" data-t="email">Incendioaudiovisual@gmail.com</a>.</p>
       <p class="note">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley Nº 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley Nº 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
 
       <h3>5. Cambios</h3>
@@ -702,7 +697,7 @@ footer{padding:56px 0 110px;border-top:1px solid var(--border);margin-top:100px}
 
 <script src="config.js"></script>
 <script>
-const WHATSAPP = "5491124947612";
+let whatsapp = "5491130280526";
 
 const RESPALDO = {
   videos: [
@@ -723,10 +718,13 @@ const fine = matchMedia("(pointer: fine)").matches;
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-$$(".wa-link").forEach(a => {
-  a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(a.dataset.msg || "Hola Incendio!");
-  a.target = "_blank"; a.rel = "noopener noreferrer";
-});
+function enlazarWhatsapp(){
+  $$(".wa-link").forEach(a => {
+    a.href = "https://wa.me/" + whatsapp + "?text=" + encodeURIComponent(a.dataset.msg || "Hola Incendio!");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
+}
+enlazarWhatsapp();
 
 function nodo(tag, clase, texto){
   const el = document.createElement(tag);
@@ -816,8 +814,49 @@ function pintarArtistas(lista){
   pista.style.animationDuration = Math.max(30, lista.length * vueltas * 1.25) + "s";
 }
 
+const WHATSAPP_ORIGINAL = whatsapp;
+const originales = new Map();
+function original(el, valor){ if (!originales.has(el)) originales.set(el, valor()); return originales.get(el); }
+function verTelefono(n){
+  const m = n.match(/^549(11)(\d{4})(\d{4})$/);
+  return m ? `+54 9 ${m[1]} ${m[2]}-${m[3]}` : n.startsWith("549") ? "+54 9 " + n.slice(3) : "+" + n;
+}
+function llenarCinta(el, palabras){
+  const ancho = palabras.reduce((n, p) => n + p.length * 12 + 70, 0), vueltas = 2 * Math.max(1, Math.ceil(2800 / ancho));
+  el.replaceChildren(...Array.from({ length: vueltas }, () => palabras.map(p => nodo("span", "", p))).flat());
+}
+function pintarPagina(p){
+  const t = p.textos || {}, fotos = p.imagenes || {};
+  whatsapp = /^\d{8,15}$/.test(t.whatsapp || "") ? t.whatsapp : WHATSAPP_ORIGINAL;
+  enlazarWhatsapp();
+  $$("[data-t]").forEach(el => {
+    const base = original(el, () => el.textContent), v = t[el.dataset.t];
+    el.textContent = !v ? base : el.dataset.t === "whatsapp" ? verTelefono(whatsapp) : v;
+  });
+  $$("[data-l]").forEach(el => {
+    const base = original(el, () => [...el.children].map(x => x.textContent)), v = t[el.dataset.l];
+    const lista = v ? v.split("\n").map(x => x.trim()).filter(Boolean) : base;
+    if (el.classList.contains("track")) llenarCinta(el, lista); else el.replaceChildren(...lista.map(x => nodo("li", "", x)));
+  });
+  $$("[data-h]").forEach(el => {
+    const base = original(el, () => el.href), v = t[el.dataset.h] || "";
+    if (el.dataset.h === "email") el.href = /^[^\s@?&]+@[^\s@?&]+$/.test(v) ? "mailto:" + v : base;
+    else el.href = /^@[\w.]+$/.test(v) ? "https://instagram.com/" + v.slice(1) : base;
+  });
+  $$("[data-img]").forEach(el => {
+    const base = el.id === "heroFoto" ? "" : original(el, () => el.getAttribute("src")), id = fotos[el.dataset.img];
+    if (el.id === "heroFoto") { el.hidden = !id; $("#heroVideo").hidden = !!id; }
+    const urls = id ? [...deDrive(id, el.dataset.img === "logo" ? 400 : 2000), base] : [base];
+    el.referrerPolicy = "no-referrer";
+    el.onerror = () => { const u = urls.shift(); if (u) el.src = u; };
+    const u = urls.shift(); if (u && el.getAttribute("src") !== u) el.src = u;
+  });
+}
+
 const pintado = {};
 function pintar(datos){
+  const pagina = datos.pagina || {}, huellaPagina = JSON.stringify(pagina);
+  if (pintado.pagina !== huellaPagina) { pintado.pagina = huellaPagina; pintarPagina(pagina); }
   Object.keys(RESPALDO).forEach(tipo => {
     const lista = Array.isArray(datos[tipo]) ? datos[tipo] : [], huella = JSON.stringify(lista);
     if (pintado[tipo] === huella) return;
