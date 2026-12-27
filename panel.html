@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<!-- © 2026 Incendio Audiovisual (@incendio.raw) · @nuv.ear. Todos los derechos reservados. Prohibida su copia, reproducción o distribución total o parcial sin autorización escrita de los titulares. Ley 11.723 de Propiedad Intelectual (República Argentina). -->
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel — Incendio</title>
+<meta name="robots" content="noindex,nofollow" />
+<meta name="theme-color" content="#030306" />
+<link rel="icon" href="assets/icono-180.png" />
+<link rel="apple-touch-icon" href="assets/icono-180.png" />
+<link rel="manifest" href="panel.webmanifest" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#030306;--card:#0b0d12;--fg:#f5f5f5;--muted:#9a9fac;--border:#262a36;--pink:#f269cb;--cyan:#00b7b8;--red:#ff6b6b;
+  --heading:"Bebas Neue",Impact,sans-serif;--body:"Inter",system-ui,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.45;min-height:100svh;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+h1,h2{font-family:var(--heading);font-weight:400;letter-spacing:.03em;line-height:1}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none}
+.btn-p{background:var(--pink);color:#0a0a0a}
+.btn-g{border:1px solid var(--border)}
+.btn-r{background:var(--red);color:#0a0a0a}
+.btn:disabled{opacity:.5;cursor:wait}
+
+.entrar{min-height:100svh;display:grid;place-content:center;gap:16px;width:min(360px,100% - 36px);margin:0 auto}
+.entrar img{width:72px;height:72px}
+.entrar h1{font-size:3rem}
+.entrar form{display:grid;gap:14px}
+
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--border)}
+.barra{display:flex;align-items:center;gap:10px;height:64px}
+.barra img{width:30px;height:30px}
+.barra h1{font-size:1.5rem;margin-right:auto}
+.barra a,.barra button{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;font-size:.9rem;color:var(--muted);text-decoration:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.tabs button[aria-selected=true]{background:var(--fg);color:#0a0a0a}
+.tabs small{font-size:.8rem;opacity:.75;margin-left:4px}
+
+main.wrap{padding:22px 18px 110px}
+.ayuda{color:var(--muted);font-size:.92rem;margin-bottom:16px}
+.lista{list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fila{display:flex;align-items:center;gap:12px;padding:10px;background:var(--card);border:1px solid var(--border);border-radius:14px}
+.mini{width:72px;height:54px;border-radius:8px;object-fit:cover;background:#15181f;flex:none}
+.abrir{flex:1;min-width:0;text-align:left;min-height:54px;padding-left:4px}
+.abrir strong,.abrir span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.abrir strong{font-weight:600}
+.abrir span{color:var(--muted);font-size:.86rem}
+.orden{display:flex;flex:none}
+.orden button{width:44px;height:48px;color:var(--muted);display:grid;place-items:center}
+.orden button:disabled{opacity:.25;cursor:default}
+.orden svg{width:20px;height:20px}
+.vacio{padding:44px 20px;text-align:center;color:var(--muted);border:1px dashed var(--border);border-radius:14px}
+.agregar{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);box-shadow:0 10px 40px rgba(242,105,203,.35);min-height:54px;padding:0 30px;white-space:nowrap}
+
+dialog{margin:auto;width:min(520px,100% - 24px);max-height:92svh;overflow:auto;background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:20px;padding:24px 20px}
+dialog::backdrop{background:rgba(3,3,6,.88)}
+dialog h2{font-size:2rem;margin-bottom:18px}
+dialog form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+label small{color:var(--muted);font-weight:400}
+input,textarea{width:100%;min-height:48px;padding:11px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);font-size:1rem;font-weight:400}
+textarea{min-height:130px;resize:vertical}
+input[type=file]{padding:9px}
+input[type=file]::file-selector-button{font:inherit;font-weight:600;font-size:.88rem;color:#0a0a0a;background:var(--cyan);border:0;border-radius:999px;padding:6px 14px;margin-right:10px}
+.previa{max-width:100%;max-height:220px;border-radius:10px;margin-top:4px}
+.pie{display:flex;gap:10px;flex-wrap:wrap}
+.pie .btn-p{flex:1}
+.pie .btn-t{color:var(--red);min-height:48px;padding:0 10px;font-weight:600}
+.error{color:var(--red);font-size:.92rem}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9;background:var(--fg);color:#0a0a0a;font-weight:600;padding:12px 20px;border-radius:999px;font-size:.92rem;max-width:calc(100% - 36px)}
+</style>
+</head>
+<body>
+
+<div class="entrar" id="vEntrar" hidden>
+  <img src="assets/logo_incendio.png" alt="" />
+  <h1>Panel Incendio</h1>
+  <p class="error" id="sinApi" hidden>Falta pegar la URL del script en config.js.</p>
+  <form id="fEntrar">
+    <input type="text" name="usuario" value="incendio" autocomplete="username" hidden />
+    <label>Clave<input type="password" id="clave" autocomplete="current-password" required /></label>
+    <p class="error" role="alert" hidden></p>
+    <button class="btn btn-p">Entrar</button>
+  </form>
+</div>
+
+<div id="vPanel" hidden>
+  <header>
+    <div class="wrap">
+      <div class="barra">
+        <img src="assets/logo_incendio.png" alt="" /><h1>Panel</h1>
+        <a href="index.html" target="_blank" rel="noopener">Ver la web</a>
+        <button type="button" id="salir">Salir</button>
+      </div>
+      <div class="tabs" role="tablist" id="tabs"></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="ayuda" id="ayuda"></p>
+    <ul class="lista" id="lista"></ul>
+    <p class="vacio" id="vacio" hidden></p>
+  </main>
+  <button class="btn btn-p agregar" id="agregar"></button>
+</div>
+
+<dialog id="dForm"><h2></h2><form novalidate></form></dialog>
+<dialog id="dBorrar">
+  <h2>¿Borrar?</h2>
+  <p class="ayuda"></p>
+  <p class="error" role="alert" hidden></p>
+  <div class="pie"><button class="btn btn-g" type="button" id="noBorrar">Cancelar</button><button class="btn btn-r" type="button" id="siBorrar">Borrar</button></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script>
+const API = window.INCENDIO_API || "", LLAVE = "incendio-sesion", MB = 1024 * 1024;
+const $ = s => document.querySelector(s);
+
+const TIPOS = {
+  videos: { nombre: "Videos", uno: "video", ayuda: "El primero de la lista sale destacado en grande.",
+    campos: [
+      { c: "youtube", t: "Link de YouTube", ej: "https://youtu.be/…", modo: "url" },
+      { c: "archivo", t: "O subí un video", nota: "Hasta 25 MB. Si pesa más, subilo a YouTube y pegá el link.", video: true },
+      { c: "titulo", t: "Título", pide: true, max: 120 },
+      { c: "artista", t: "Artista", max: 160 },
+      { c: "etiqueta", t: "Etiqueta", ej: "Videoclip, Videolyric, Reel…", max: 40 },
+      { c: "portada", t: "Portada", nota: "Opcional. Si no elegís una, se usa la del video.", foto: true },
+    ], fila: v => [v.titulo, v.artista] },
+  fotos: { nombre: "Fotos", uno: "foto", ayuda: "Podés elegir varias fotos a la vez.",
+    campos: [{ c: "imagen", t: "Foto", foto: true, pide: true, varias: true }, { c: "titulo", t: "Descripción", nota: "Opcional.", max: 160 }],
+    fila: f => [f.titulo || "Sin descripción", ""] },
+  artistas: { nombre: "Artistas", uno: "artista", ayuda: "Pasan en la cinta de «Artistas que confiaron en nosotros».",
+    campos: [{ c: "nombre", t: "Nombre", pide: true, max: 80 }, { c: "link", t: "Link", nota: "Opcional. Su Instagram (@usuario) o cualquier página.", max: 500 }],
+    fila: a => [a.nombre, a.link] },
+  resenas: { nombre: "Reseñas", uno: "reseña", ayuda: "Lo que les dijeron. La sección aparece en la web cuando hay al menos una.",
+    campos: [{ c: "texto", t: "Qué dijo", pide: true, max: 1200, largo: true }, { c: "nombre", t: "Quién", pide: true, max: 80 }, { c: "rol", t: "Proyecto o rol", nota: "Opcional.", ej: "Cantante, videoclip…", max: 120 }],
+    fila: r => [r.nombre, r.texto] },
+  links: { nombre: "Links", uno: "link", ayuda: "Notas, playlists, reels o cualquier página. La sección aparece cuando hay al menos uno.",
+    campos: [{ c: "url", t: "Link", pide: true, ej: "https://…", modo: "url", max: 500 }, { c: "titulo", t: "Título", pide: true, max: 120 }, { c: "detalle", t: "Detalle", nota: "Opcional.", max: 200 }],
+    fila: l => [l.titulo, l.detalle || l.url] },
+};
+
+let token = null, datos = null, tipo = "videos", ocupado = false;
+try { token = localStorage.getItem(LLAVE); } catch {}
+
+function nodo(tag, props = {}, ...hijos){ const e = Object.assign(document.createElement(tag), props); e.append(...hijos); return e; }
+function avisar(t){ const x = $("#toast"); x.textContent = t; x.hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => x.hidden = true, 3200); }
+function fallo(caja, t){ const p = caja.querySelector(".error[role=alert]"); p.textContent = t || ""; p.hidden = !t; if (t) p.scrollIntoView({ block: "nearest" }); }
+
+async function pedir(cuerpo){
+  let r;
+  try {
+    r = await (await fetch(API, { method: "POST", credentials: "omit", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ ...cuerpo, token }) })).json();
+  } catch { throw new Error("No se pudo conectar. Revisá internet y probá de nuevo."); }
+  if (r.ok) return r;
+  if (r.sesion) salir();
+  throw new Error(r.error || "Algo falló.");
+}
+
+function guardarToken(t){ token = t; try { t ? localStorage.setItem(LLAVE, t) : localStorage.removeItem(LLAVE); } catch {} }
+function salir(){ guardarToken(null); document.querySelectorAll("dialog[open]").forEach(d => d.close()); ver(false); }
+function ver(panel){ $("#vPanel").hidden = !panel; $("#vEntrar").hidden = panel; }
+
+$("#salir").onclick = salir;
+$("#fEntrar").onsubmit = async e => {
+  e.preventDefault();
+  const b = e.target.querySelector("button");
+  fallo(e.target); b.disabled = true; b.textContent = "Entrando…";
+  try {
+    const r = await pedir({ accion: "entrar", clave: $("#clave").value });
+    guardarToken(r.token); $("#clave").value = ""; datos = r.datos; ver(true); pintar();
+  } catch (err) { fallo(e.target, err.message); }
+  b.disabled = false; b.textContent = "Entrar";
+};
+
+const deDrive = (id, w) => `https://lh3.googleusercontent.com/d/${encodeURIComponent(id)}=w${w}`;
+function mini(x){
+  if (x.portada || x.imagen || x.archivo) return deDrive(x.portada || x.imagen || x.archivo, 200);
+  return x.yt ? `https://i.ytimg.com/vi/${encodeURIComponent(x.yt)}/mqdefault.jpg` : "";
+}
+function flecha(d){ const t = document.createElement("template"); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`; return t.content.firstChild; }
+
+function pintar(){
+  const T = TIPOS[tipo], lista = datos[tipo] || [];
+  $("#tabs").replaceChildren(...Object.entries(TIPOS).map(([k, v]) => {
+    const b = nodo("button", { type: "button", onclick: () => { tipo = k; pintar(); scrollTo(0, 0); } }, v.nombre, nodo("small", { textContent: (datos[k] || []).length }));
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", k === tipo);
+    return b;
+  }));
+  $("#ayuda").textContent = T.ayuda;
+  $("#agregar").textContent = "+ Agregar " + T.uno;
+  $("#vacio").hidden = lista.length > 0; $("#vacio").textContent = `Todavía no hay nada en ${T.nombre.toLowerCase()}.`;
+  $("#lista").replaceChildren(...lista.map((x, i) => {
+    const [a, b] = T.fila(x), li = nodo("li", { className: "fila" }), src = mini(x);
+    if (src) li.append(nodo("img", { className: "mini", loading: "lazy", alt: "", referrerPolicy: "no-referrer", src }));
+    const abrir = nodo("button", { type: "button", className: "abrir", onclick: () => formulario(x) }, nodo("strong", { textContent: a }), nodo("span", { textContent: b || "Tocá para editar" }));
+    abrir.setAttribute("aria-label", "Editar " + a);
+    const mover = (paso, d, t, off) => { const m = nodo("button", { type: "button", disabled: off, onclick: () => ordenar(x.id, paso) }, flecha(d)); m.setAttribute("aria-label", t + " " + a); return m; };
+    li.append(abrir, nodo("div", { className: "orden" }, mover(-1, "M12 19V5M5 12l7-7 7 7", "Subir", !i), mover(1, "M12 5v14M5 12l7 7 7-7", "Bajar", i === lista.length - 1)));
+    return li;
+  }));
+}
+
+async function ordenar(id, paso){
+  if (ocupado) return;
+  ocupado = true;
+  const l = datos[tipo], i = l.findIndex(x => x.id === id), t = tipo;
+  [l[i], l[i + paso]] = [l[i + paso], l[i]]; pintar();
+  try { datos = (await pedir({ accion: "mover", tipo: t, id, paso })).datos; }
+  catch (e) { avisar(e.message); if (token) { [l[i], l[i + paso]] = [l[i + paso], l[i]]; } }
+  ocupado = false;
+  if (token) pintar();
+}
+
+const aBase64 = blob => new Promise((ok, mal) => { const r = new FileReader(); r.onload = () => ok(r.result.split(",")[1]); r.onerror = () => mal(new Error("No se pudo leer el archivo.")); r.readAsDataURL(blob); });
+const aJpg = (origen, w, h, max) => new Promise((ok, mal) => {
+  const k = Math.min(1, max / Math.max(w, h)), c = nodo("canvas", { width: Math.round(w * k), height: Math.round(h * k) }), x = c.getContext("2d");
+  x.fillStyle = "#0b0d12"; x.fillRect(0, 0, c.width, c.height); x.drawImage(origen, 0, 0, c.width, c.height);
+  c.toBlob(b => b ? ok(b) : mal(new Error("No se pudo preparar la imagen.")), "image/jpeg", .86);
+});
+async function prepararFoto(f){
+  const url = URL.createObjectURL(f), img = new Image();
+  try {
+    await new Promise((ok, mal) => { img.onload = ok; img.onerror = () => mal(new Error(`No se pudo abrir «${f.name}». Usá JPG, PNG o WebP.`)); img.src = url; });
+    return { mime: "image/jpeg", base64: await aBase64(await aJpg(img, img.naturalWidth, img.naturalHeight, 2000)) };
+  } finally { URL.revokeObjectURL(url); }
+}
+async function prepararVideo(f){
+  if (f.size > 25 * MB) throw new Error(`El video pesa ${Math.ceil(f.size / MB)} MB y el máximo es 25. Subilo a YouTube y pegá el link.`);
+  if (!["video/mp4", "video/quicktime", "video/webm"].includes(f.type)) throw new Error("Ese formato de video no va. Usá MP4, MOV o WebM.");
+  return { mime: f.type, base64: await aBase64(f) };
+}
+function cuadro(f){
+  return new Promise(ok => {
+    const url = URL.createObjectURL(f), v = nodo("video", { muted: true, playsInline: true, preload: "auto" });
+    const fin = r => { clearTimeout(t); v.removeAttribute("src"); URL.revokeObjectURL(url); ok(r); }, t = setTimeout(() => fin(null), 8000);
+    v.onloadeddata = () => v.currentTime = Math.min(1, (v.duration || 0) / 2);
+    v.onseeked = async () => { try { fin({ mime: "image/jpeg", base64: await aBase64(await aJpg(v, v.videoWidth, v.videoHeight, 1280)) }); } catch { fin(null); } };
+    v.onerror = () => fin(null); v.src = url;
+  });
+}
+
+function formulario(x){
+  const T = TIPOS[tipo], t = tipo, d = $("#dForm"), f = d.querySelector("form"), entradas = {};
+  d.querySelector("h2").textContent = (x ? "Editar " : "Agregar ") + T.uno;
+  f.replaceChildren(...T.campos.map(k => {
+    const esArchivo = k.foto || k.video;
+    const en = entradas[k.c] = nodo(k.largo ? "textarea" : "input", k.largo ? {} : { type: esArchivo ? "file" : "text" });
+    if (esArchivo) { en.accept = k.foto ? "image/*" : "video/mp4,video/quicktime,video/webm"; en.multiple = !!(k.varias && !x); }
+    else {
+      if (k.max) en.maxLength = k.max;
+      if (k.ej) en.placeholder = k.ej;
+      if (k.modo) { en.inputMode = k.modo; en.autocapitalize = "off"; }
+      if (x) en.value = k.c === "youtube" ? (x.yt ? "https://youtu.be/" + x.yt : "") : x[k.c] || "";
+    }
+    const l = nodo("label", {}, k.t);
+    if (k.nota) l.append(nodo("small", { textContent: k.nota }));
+    if (x && k.foto && x[k.c]) l.append(nodo("img", { className: "previa", alt: "Imagen actual", referrerPolicy: "no-referrer", src: deDrive(x[k.c], 600) }));
+    if (x && k.video && x[k.c]) l.append(nodo("small", { textContent: "Ya hay un video subido. Elegí otro solo para cambiarlo." }));
+    l.append(en);
+    return l;
+  }));
+  const err = nodo("p", { className: "error", hidden: true }); err.setAttribute("role", "alert");
+  const ok = nodo("button", { className: "btn btn-p", textContent: "Guardar" }), no = nodo("button", { type: "button", className: "btn btn-g", textContent: "Cancelar", onclick: () => d.close() });
+  const pie = nodo("div", { className: "pie" }, no, ok);
+  if (x) pie.append(nodo("button", { type: "button", className: "btn-t", textContent: "Borrar", onclick: () => borrar(x, t) }));
+  f.append(err, pie);
+
+  f.onsubmit = async e => {
+    e.preventDefault();
+    if (ocupado) return;
+    fallo(f);
+    const item = x ? { id: x.id } : {}, sueltos = {};
+    let varias = [];
+    for (const k of T.campos) {
+      const en = entradas[k.c];
+      if (k.foto || k.video) {
+        const fs = [...en.files];
+        if (k.pide && !fs.length && !(x && x[k.c])) return fallo(f, "Elegí una foto.");
+        if (k.varias) varias = fs; else if (fs[0]) sueltos[k.c] = fs[0];
+      } else {
+        item[k.c] = en.value.trim();
+        if (k.pide && !item[k.c]) { en.focus(); return fallo(f, "Falta completar: " + k.t + "."); }
+      }
+    }
+    if (t === "videos" && !item.youtube && !sueltos.archivo && !(x && x.archivo)) return fallo(f, "Pegá un link de YouTube o subí un video.");
+    ocupado = true; ok.disabled = no.disabled = true; ok.textContent = "Guardando…";
+    let hechas = 0;
+    try {
+      if (varias.length > 1) {
+        for (const foto of varias.reverse()) {
+          ok.textContent = `Subiendo ${hechas + 1} de ${varias.length}…`;
+          datos = (await pedir({ accion: "guardar", tipo: t, item, archivos: { imagen: await prepararFoto(foto) } })).datos;
+          hechas++;
+        }
+      } else {
+        const archivos = {};
+        if (varias[0]) archivos.imagen = await prepararFoto(varias[0]);
+        if (sueltos.archivo) { archivos.archivo = await prepararVideo(sueltos.archivo); if (!sueltos.portada) { const c = await cuadro(sueltos.archivo); if (c) archivos.portada = c; } }
+        if (sueltos.portada) archivos.portada = await prepararFoto(sueltos.portada);
+        datos = (await pedir({ accion: "guardar", tipo: t, item, archivos })).datos;
+      }
+      d.close(); avisar("Guardado. Ya está en la web.");
+    } catch (e2) {
+      if (hechas) { d.close(); avisar(`Se subieron ${hechas} de ${varias.length}. ${e2.message}`); }
+      else { fallo(f, e2.message); if (!token) avisar(e2.message); }
+    }
+    ocupado = false; ok.disabled = no.disabled = false; ok.textContent = "Guardar";
+    if (token) pintar();
+  };
+  d.showModal(); d.scrollTop = 0;
+}
+$("#agregar").onclick = () => { if (!ocupado) formulario(); };
+$("#dForm").addEventListener("cancel", e => { if (ocupado) e.preventDefault(); });
+
+function borrar(x, t){
+  if (ocupado) return;
+  const d = $("#dBorrar"), b = $("#siBorrar");
+  d.querySelector(".ayuda").textContent = `«${TIPOS[t].fila(x)[0]}» deja de verse en la web.`;
+  fallo(d);
+  b.onclick = async () => {
+    if (ocupado) return;
+    ocupado = true; b.disabled = true; b.textContent = "Borrando…";
+    try { datos = (await pedir({ accion: "borrar", tipo: t, id: x.id })).datos; d.close(); $("#dForm").close(); avisar("Borrado."); }
+    catch (e) { fallo(d, e.message); if (!token) avisar(e.message); }
+    ocupado = false; b.disabled = false; b.textContent = "Borrar";
+    if (token) pintar();
+  };
+  d.showModal();
+}
+$("#noBorrar").onclick = () => $("#dBorrar").close();
+
+(async () => {
+  if (!API) { $("#sinApi").hidden = false; $("#fEntrar").hidden = true; return ver(false); }
+  if (!token) return ver(false);
+  try { datos = (await pedir({ accion: "leer" })).datos; ver(true); pintar(); }
+  catch (e) { ver(false); fallo($("#fEntrar"), e.message); }
+})();
+</script>
+</body>
+</html>
+<!-- © 2026 Incendio Audiovisual (@incendio.raw) · @nuv.ear. Todos los derechos reservados. Prohibida su copia, reproducción o distribución total o parcial sin autorización escrita de los titulares. Ley 11.723 de Propiedad Intelectual (República Argentina). -->
